@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>
+SALAMETAK Repair System
+</title>
+
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+
+
+<style>
+
+
+body{
+
+background:#f5f7fb;
+
+font-family:tahoma;
+
+}
+
+
+
+.navbar{
+
+background:
+linear-gradient(
+135deg,
+#111827,
+#2563eb
+);
+
+box-shadow:
+0 5px 20px #0003;
+
+}
+
+
+
+.logo{
+
+font-size:22px;
+
+font-weight:bold;
+
+}
+
+
+
+.card-menu{
+
+
+background:white;
+
+border-radius:22px;
+
+padding:30px 20px;
+
+text-align:center;
+
+cursor:pointer;
+
+border:none;
+
+
+box-shadow:
+0 10px 30px #00000015;
+
+
+transition:.3s;
+
+
+}
+
+
+
+.card-menu:hover{
+
+
+transform:
+translateY(-8px);
+
+
+box-shadow:
+0 15px 40px #00000025;
+
+
+}
+
+
+
+
+.card-menu i{
+
+
+font-size:45px;
+
+margin-bottom:15px;
+
+
+}
+
+
+
+.section{
+
+
+display:none;
+
+
+background:white;
+
+
+border-radius:20px;
+
+
+padding:25px;
+
+
+box-shadow:
+0 10px 30px #00000015;
+
+
+}
+
+
+
+.form-control,
+.form-select{
+
+
+border-radius:12px;
+
+padding:12px;
+
+
+}
+
+
+
+.btn{
+
+
+border-radius:12px;
+
+
+}
+
+
+
+
+.table{
+
+
+background:white;
+
+
+}
+
+
+
+.badge-status{
+
+
+font-size:14px;
+
+padding:8px 12px;
+
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+
+
+<body>
+
+
+
+<nav class="navbar navbar-dark p-3 mb-4">
+
+
+<div class="container">
+
+
+<div class="logo text-white">
+
+<i class="bi bi-phone-fill"></i>
+
+SALAMETAK
+
+
+</div>
+
+
+
+<span class="text-white">
+
+مدیریت تعمیرات موبایل
+
+</span>
+
+
+
+</div>
+
+
+</nav>
+
+
+
+
+
+<div class="container">
+
+
+
+<!-- =========================
+منوی اصلی
+========================= -->
+
+
+<div id="menu" class="row g-4">
+
+
+
+
+
+<div class="col-md-3">
+
+<div class="card-menu"
+
+onclick="openSection('repair')">
+
+
+<i class="bi bi-phone text-primary"></i>
+
+
+<h5>
+پذیرش مشتری
+</h5>
+
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="col-md-3">
+
+<div class="card-menu"
+
+onclick="loadCustomers()">
+
+
+
+<i class="bi bi-people text-info"></i>
+
+
+<h5>
+مشتریان
+</h5>
+
+
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="col-md-3">
+
+<div class="card-menu"
+
+onclick="openSection('purchase')">
+
+
+
+<i class="bi bi-cart-plus text-success"></i>
+
+
+<h5>
+خرید قطعه
+</h5>
+
+
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="col-md-3">
+
+<div class="card-menu"
+
+onclick="openSection('payment')">
+
+
+
+<i class="bi bi-cash-stack text-warning"></i>
+
+
+<h5>
+ثبت پرداخت
+</h5>
+
+
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="col-md-3">
+
+
+<div class="card-menu"
+
+onclick="loadInvoices()">
+
+
+
+<i class="bi bi-file-earmark-text text-danger"></i>
+
+
+<h5>
+فاکتورهای باز
+</h5>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="col-md-3">
+
+
+<div class="card-menu"
+
+onclick="loadDashboard()">
+
+
+
+<i class="bi bi-speedometer2 text-dark"></i>
+
+
+<h5>
+آمار سیستم
+</h5>
+
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+<!-- =========================
+فرم پذیرش مشتری
+========================= -->
+
+
+<div id="repair" class="section">
+
+
+<div class="d-flex justify-content-between mb-4">
+
+<h4>
+<i class="bi bi-phone-fill text-primary"></i>
+پذیرش دستگاه مشتری
+</h4>
+
+
+<button class="btn btn-secondary"
+onclick="backMenu()">
+
+بازگشت
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="row">
+
+
+
+<div class="col-md-6 mb-3">
+
+<label>
+نام مشتری
+</label>
+
+<input id="customerName"
+class="form-control">
+
+</div>
+
+
+
+
+<div class="col-md-6 mb-3">
+
+<label>
+شماره تماس
+</label>
+
+<input id="customerPhone"
+class="form-control">
+
+</div>
+
+
+
+<div class="col-md-6 mb-3">
+
+<label>
+برند دستگاه
+</label>
+
+<input id="deviceBrand"
+class="form-control"
+placeholder="Apple / Samsung">
+
+</div>
+
+
+
+<div class="col-md-6 mb-3">
+
+<label>
+مدل دستگاه
+</label>
+
+<input id="deviceModel"
+class="form-control">
+
+</div>
+
+
+
+<div class="col-md-6 mb-3">
+
+<label>
+IMEI
+</label>
+
+<input id="imei"
+class="form-control">
+
+</div>
+
+
+
+<div class="col-md-6 mb-3">
+
+<label>
+هزینه تعمیر
+</label>
+
+<input id="repairPrice"
+type="number"
+class="form-control">
+
+</div>
+
+
+
+<div class="col-12 mb-3">
+
+
+<label>
+ایراد دستگاه
+</label>
+
+
+<textarea id="problem"
+class="form-control"
+rows="3"></textarea>
+
+
+</div>
+
+
+
+<div class="col-12 mb-3">
+
+
+<label>
+قطعات مصرفی
+</label>
+
+
+<input id="parts"
+class="form-control">
+
+
+</div>
+
+
+
+<div class="col-12 mb-3">
+
+
+<label>
+توضیحات
+</label>
+
+
+<input id="notes"
+class="form-control">
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<button class="btn btn-primary w-100"
+onclick="saveRepair()">
+
+
+
+<i class="bi bi-save"></i>
+
+ثبت پذیرش
+
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- =========================
+لیست مشتریان
+========================= -->
+
+
+<div id="customers" class="section">
+
+
+<div class="d-flex justify-content-between mb-4">
+
+
+<h4>
+
+<i class="bi bi-people"></i>
+
+لیست مشتریان
+
+
+</h4>
+
+
+
+<button class="btn btn-secondary"
+onclick="backMenu()">
+
+بازگشت
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="table-responsive">
+
+
+<table class="table table-bordered text-center">
+
+
+<thead class="table-dark">
+
+
+<tr>
+
+<th>
+شماره پذیرش
+</th>
+
+
+<th>
+تاریخ
+</th>
+
+
+<th>
+نام مشتری
+</th>
+
+
+<th>
+تماس
+</th>
+
+
+<th>
+دستگاه
+</th>
+
+
+<th>
+ایراد
+</th>
+
+
+<th>
+هزینه
+</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody id="customersTable">
+
+
+<tr>
+
+<td colspan="7">
+
+در حال دریافت...
+
+</td>
+
+
+</tr>
+
+
+</tbody>
+
+
+</table>
+
+
+
+</div>
+
+
+
+</div>
+<!-- =========================
+ثبت خرید قطعه
+========================= -->
+
+
+<div id="purchase" class="section">
+
+
+<div class="d-flex justify-content-between mb-4">
+
+
+<h4>
+
+<i class="bi bi-cart-plus text-success"></i>
+
+ثبت خرید قطعه
+
+
+</h4>
+
+
+
+<button class="btn btn-secondary"
+onclick="backMenu()">
+
+بازگشت
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="row">
+
+
+
+<div class="col-md-6 mb-3">
+
+<label>
+نام فروشنده
+</label>
+
+
+<input id="purchaseVendor"
+class="form-control">
+
+
+</div>
+
+
+
+
+
+<div class="col-md-6 mb-3">
+
+<label>
+نام قطعه
+</label>
+
+
+<input id="purchaseItem"
+class="form-control">
+
+
+</div>
+
+
+
+
+
+
+<div class="col-md-4 mb-3">
+
+
+<label>
+تعداد
+</label>
+
+
+<input id="purchaseQty"
+type="number"
+value="1"
+class="form-control">
+
+
+</div>
+
+
+
+
+
+
+<div class="col-md-4 mb-3">
+
+
+<label>
+قیمت واحد
+</label>
+
+
+<input id="purchaseUnit"
+type="number"
+class="form-control">
+
+
+</div>
+
+
+
+
+
+<div class="col-md-4 mb-3">
+
+
+<label>
+پرداخت اولیه
+</label>
+
+
+<input id="purchasePaid"
+type="number"
+value="0"
+class="form-control">
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+<button class="btn btn-success w-100"
+
+onclick="savePurchaseForm()">
+
+
+<i class="bi bi-check-circle"></i>
+
+ثبت فاکتور خرید
+
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+فاکتورهای باز
+========================= -->
+
+
+<div id="invoices" class="section">
+
+
+
+<div class="d-flex justify-content-between mb-4">
+
+
+<h4>
+
+<i class="bi bi-file-earmark-excel text-danger"></i>
+
+فاکتورهای پرداخت نشده
+
+
+</h4>
+
+
+
+<button class="btn btn-secondary"
+
+onclick="backMenu()">
+
+بازگشت
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+<table class="table table-bordered text-center">
+
+
+<thead class="table-dark">
+
+
+<tr>
+
+
+<th>
+شماره فاکتور
+</th>
+
+
+<th>
+فروشنده
+</th>
+
+
+<th>
+قطعه
+</th>
+
+
+<th>
+مبلغ کل
+</th>
+
+
+<th>
+پرداخت شده
+</th>
+
+
+<th>
+مانده
+</th>
+
+
+<th>
+وضعیت
+</th>
+
+
+<th>
+پرداخت
+</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody id="invoiceTable">
+
+
+<tr>
+
+<td colspan="8">
+
+در حال دریافت...
+
+</td>
+
+
+</tr>
+
+
+</tbody>
+
+
+
+</table>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+ثبت پرداخت
+========================= -->
+
+
+<div id="payment" class="section">
+
+
+
+<div class="d-flex justify-content-between mb-4">
+
+
+<h4>
+
+<i class="bi bi-cash text-warning"></i>
+
+ثبت پرداخت فروشنده
+
+
+</h4>
+
+
+
+<button class="btn btn-secondary"
+
+onclick="backMenu()">
+
+بازگشت
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label>
+شماره فاکتور
+</label>
+
+
+<input id="paymentInvoice"
+
+class="form-control"
+
+placeholder="FAC-1">
+
+
+</div>
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label>
+نام فروشنده
+</label>
+
+
+<input id="paymentVendor"
+
+class="form-control">
+
+
+</div>
+
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label>
+مبلغ پرداختی
+</label>
+
+
+<input id="paymentAmount"
+
+type="number"
+
+class="form-control">
+
+
+</div>
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label>
+بانک
+</label>
+
+
+<input id="paymentBank"
+
+class="form-control">
+
+
+</div>
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label>
+شماره پیگیری
+</label>
+
+
+<input id="paymentTracking"
+
+class="form-control">
+
+
+</div>
+
+
+
+
+
+
+<button class="btn btn-warning w-100"
+
+onclick="savePaymentForm()">
+
+
+
+<i class="bi bi-save"></i>
+
+ثبت پرداخت
+
+
+
+</button>
+
+
+
+
+</div>
+
+
+
+
+
+<!-- =========================
+داشبورد آمار
+========================= -->
+
+
+<div id="dashboard" class="section">
+
+
+<h4>
+
+<i class="bi bi-speedometer"></i>
+
+آمار سیستم
+
+
+</h4>
+
+
+
+<div id="dashboardData"
+class="mt-4">
+
+
+در حال دریافت...
+
+
+</div>
+
+
+</div>
+<script>
+
+
+// ===============================
+// باز کردن بخش ها
+// ===============================
+
+
+function openSection(id){
+
+
+document.getElementById("menu").style.display="none";
+
+
+document.querySelectorAll(".section")
+.forEach(function(el){
+
+el.style.display="none";
+
+});
+
+
+document.getElementById(id)
+.style.display="block";
+
+
+}
+
+
+
+
+
+function backMenu(){
+
+
+document.querySelectorAll(".section")
+.forEach(function(el){
+
+el.style.display="none";
+
+});
+
+
+document.getElementById("menu")
+.style.display="flex";
+
+
+}
+
+
+
+
+
+
+// ===============================
+// ثبت پذیرش مشتری
+// ===============================
+
+
+function saveRepair(){
+
+
+
+let data={
+
+
+customerName:
+document.getElementById("customerName").value,
+
+
+customerPhone:
+document.getElementById("customerPhone").value,
+
+
+deviceBrand:
+document.getElementById("deviceBrand").value,
+
+
+deviceModel:
+document.getElementById("deviceModel").value,
+
+
+imei:
+document.getElementById("imei").value,
+
+
+problem:
+document.getElementById("problem").value,
+
+
+agreedPrice:
+document.getElementById("repairPrice").value,
+
+
+spareParts:
+document.getElementById("parts").value,
+
+
+repairNotes:
+document.getElementById("notes").value
+
+
+
+};
+
+
+
+google.script.run
+
+.withSuccessHandler(function(res){
+
+
+alert(res.message || "ثبت شد");
+
+
+document.querySelector("#repair input").value="";
+
+
+})
+
+.saveCustomerRepair(data);
+
+
+
+}
+
+
+
+
+
+
+
+// ===============================
+// نمایش مشتریان
+// ===============================
+
+
+function loadCustomers(){
+
+
+
+openSection("customers");
+
+
+
+google.script.run
+
+.withSuccessHandler(function(rows){
+
+
+
+let html="";
+
+
+
+if(!rows.length){
+
+
+html=
+"<tr><td colspan='7'>اطلاعاتی وجود ندارد</td></tr>";
+
+
+
+}else{
+
+
+
+rows.forEach(function(r,i){
+
+
+
+html += `
+
+
+<tr>
+
+<td>${i+1}</td>
+
+<td>${r[0]||""}</td>
+
+<td>${r[1]||""}</td>
+
+<td>${r[2]||""}</td>
+
+<td>${r[3]||""} ${r[4]||""}</td>
+
+<td>${r[6]||""}</td>
+
+<td>${Number(r[7]||0).toLocaleString()}</td>
+
+
+</tr>
+
+
+`;
+
+
+
+});
+
+
+
+}
+
+
+
+document.getElementById(
+"customersTable"
+).innerHTML=html;
+
+
+
+})
+
+.getCustomersList();
+
+
+
+}
+
+
+
+
+
+
+
+
+// ===============================
+// ثبت خرید
+// ===============================
+
+
+function savePurchaseForm(){
+
+
+
+let data={
+
+
+vendor:
+document.getElementById("purchaseVendor").value,
+
+
+item:
+document.getElementById("purchaseItem").value,
+
+
+quantity:
+document.getElementById("purchaseQty").value,
+
+
+unitPrice:
+document.getElementById("purchaseUnit").value,
+
+
+paid:
+document.getElementById("purchasePaid").value
+
+
+
+};
+
+
+
+
+google.script.run
+
+.withSuccessHandler(function(res){
+
+
+
+alert(res.message);
+
+
+backMenu();
+
+
+
+})
+
+
+.savePurchase(data);
+
+
+
+}
+
+
+
+
+
+
+
+
+// ===============================
+// نمایش فاکتورهای باز
+// ===============================
+
+
+function loadInvoices(){
+
+
+openSection("invoices");
+
+
+
+google.script.run
+
+.withSuccessHandler(function(data){
+
+
+
+let html="";
+
+
+
+if(!data.length){
+
+
+html=
+"<tr><td colspan='8'>فاکتور بازی وجود ندارد</td></tr>";
+
+
+
+}
+
+else{
+
+
+
+data.forEach(function(row){
+
+
+
+html += `
+
+
+<tr>
+
+<td>${row.invoice}</td>
+
+<td>${row.vendor}</td>
+
+<td>${row.item}</td>
+
+<td>${Number(row.total).toLocaleString()}</td>
+
+<td>${Number(row.paid).toLocaleString()}</td>
+
+<td>${Number(row.remain).toLocaleString()}</td>
+
+<td>
+
+<span class="badge bg-danger">
+
+${row.status}
+
+</span>
+
+</td>
+
+
+<td>
+
+<button class="btn btn-sm btn-warning"
+
+onclick="payInvoice('${row.invoice}','${row.vendor}')">
+
+پرداخت
+
+</button>
+
+
+</td>
+
+
+</tr>
+
+
+
+`;
+
+
+
+});
+
+
+
+}
+
+
+
+document.getElementById(
+"invoiceTable"
+).innerHTML=html;
+
+
+
+})
+
+.getUnpaidInvoices();
+
+
+
+}
+
+
+
+
+
+
+
+function payInvoice(invoice,vendor){
+
+
+
+document.getElementById(
+"paymentInvoice"
+).value=invoice;
+
+
+
+document.getElementById(
+"paymentVendor"
+).value=vendor;
+
+
+
+openSection("payment");
+
+
+
+}
+
+
+
+
+
+
+
+
+// ===============================
+// ثبت پرداخت
+// ===============================
+
+
+function savePaymentForm(){
+
+
+
+let data={
+
+
+invoice:
+
+document.getElementById(
+"paymentInvoice"
+).value,
+
+
+
+vendor:
+
+document.getElementById(
+"paymentVendor"
+).value,
+
+
+
+amount:
+
+document.getElementById(
+"paymentAmount"
+).value,
+
+
+
+bank:
+
+document.getElementById(
+"paymentBank"
+).value,
+
+
+
+tracking:
+
+document.getElementById(
+"paymentTracking"
+).value
+
+
+
+};
+
+
+
+
+
+google.script.run
+
+.withSuccessHandler(function(res){
+
+
+alert(res.message);
+
+
+backMenu();
+
+
+})
+
+
+.savePayment(data);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+// ===============================
+// داشبورد
+// ===============================
+
+
+function loadDashboard(){
+
+
+
+openSection("dashboard");
+
+
+
+google.script.run
+
+.withSuccessHandler(function(data){
+
+
+
+document.getElementById(
+"dashboardData"
+).innerHTML=`
+
+<div class="row">
+
+
+<div class="col-md-6">
+
+<div class="card p-4 text-center">
+
+<h2>${data.customers}</h2>
+
+<p>
+تعداد مشتریان
+</p>
+
+</div>
+
+
+</div>
+
+
+
+<div class="col-md-6">
+
+<div class="card p-4 text-center">
+
+<h2>${data.openInvoices}</h2>
+
+<p>
+فاکتور باز
+</p>
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+`;
+
+
+
+})
+
+
+.getDashboard();
+
+
+
+}
+
+
+
+</script>
